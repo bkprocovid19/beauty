@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BS Mai Anh – Thẩm Mỹ Nội Khoa & Chăm Sóc Da</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#F7F0E6;--blush:#C4596B;--blush-light:#E8A0AC;
+  --blush-pale:#F5DDE1;--dark:#2A1F1F;--warm-gray:#8A7A75;
+  --gold:#C9A96E;--white:#FEFCF8;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--dark);overflow-x:hidden;}
+
+@media(pointer:fine){
+  *{cursor:none;}
+  .cursor{position:fixed;width:10px;height:10px;background:var(--blush);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .25s,height .25s;}
+  .cursor-ring{position:fixed;width:32px;height:32px;border:1.5px solid var(--blush);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);opacity:.4;transition:width .25s,height .25s;}
+}
+@media(pointer:coarse){.cursor,.cursor-ring{display:none;}}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:0 60px;height:72px;background:rgba(247,240,230,0.96);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid rgba(196,89,107,0.1);}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:21px;font-weight:600;color:var(--blush);text-decoration:none;letter-spacing:.02em;flex-shrink:0;}
+.nav-logo span{color:var(--dark);font-style:italic;}
+.nav-links{display:flex;gap:28px;list-style:none;}
+.nav-links a{font-size:12px;font-weight:500;letter-spacing:.09em;text-transform:uppercase;color:var(--warm-gray);text-decoration:none;transition:color .3s;white-space:nowrap;}
+.nav-links a:hover{color:var(--blush);}
+.nav-cta{background:var(--blush);color:var(--white);padding:10px 24px;border-radius:40px;font-size:13px;font-weight:500;text-decoration:none;transition:all .3s;white-space:nowrap;flex-shrink:0;}
+.nav-cta:hover{background:var(--dark);}
+.nav-hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;padding:8px;border-radius:8px;}
+.nav-hamburger span{display:block;width:22px;height:1.5px;background:var(--dark);transition:all .3s;}
+.nav-hamburger.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg);}
+.nav-hamburger.open span:nth-child(2){opacity:0;}
+.nav-hamburger.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg);}
+.nav-drawer{display:none;position:fixed;top:72px;left:0;right:0;background:rgba(247,240,230,0.98);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid rgba(196,89,107,0.1);z-index:199;padding:24px 24px 32px;transform:translateY(-8px);opacity:0;transition:transform .3s,opacity .3s;pointer-events:none;}
+.nav-drawer.open{transform:none;opacity:1;pointer-events:all;}
+.nav-drawer ul{list-style:none;display:flex;flex-direction:column;gap:0;}
+.nav-drawer ul li a{display:block;padding:14px 0;font-size:15px;font-weight:500;color:var(--dark);text-decoration:none;letter-spacing:.04em;border-bottom:1px solid rgba(196,89,107,0.08);}
+.nav-drawer ul li:last-child a{border-bottom:none;}
+.nav-drawer .drawer-cta{display:block;margin-top:20px;background:var(--blush);color:var(--white);padding:15px 24px;border-radius:50px;font-size:14px;font-weight:500;text-decoration:none;text-align:center;}
+
+.addr-strip{background:var(--blush);margin-top:72px;padding:14px 60px;display:flex;align-items:center;justify-content:center;gap:36px;flex-wrap:wrap;}
+.addr-item{display:flex;align-items:center;gap:10px;}
+.addr-line{width:16px;height:1px;background:rgba(255,255,255,.5);flex-shrink:0;}
+.addr-label{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.65);display:block;margin-bottom:2px;}
+.addr-value{font-size:13px;font-weight:500;color:var(--white);}
+.addr-sep{width:1px;height:24px;background:rgba(255,255,255,.25);flex-shrink:0;}
+
+.hero{min-height:calc(100vh - 116px);display:grid;grid-template-columns:1fr 1fr;}
+.hero-left{display:flex;flex-direction:column;justify-content:center;padding:80px 56px 80px 80px;}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--blush);margin-bottom:28px;animation:fadeUp .8s ease both;}
+.eyebrow::before{content:'';width:28px;height:1px;background:var(--blush);}
+h1.hero-title{font-family:'Cormorant Garamond',serif;font-size:clamp(44px,5vw,74px);line-height:1.04;font-weight:300;color:var(--dark);margin-bottom:22px;animation:fadeUp .8s .1s ease both;}
+h1.hero-title em{font-style:italic;color:var(--blush);}
+.hero-desc{font-size:15px;line-height:1.85;color:var(--warm-gray);max-width:420px;margin-bottom:40px;animation:fadeUp .8s .2s ease both;}
+.hero-btns{display:flex;gap:16px;align-items:center;flex-wrap:wrap;animation:fadeUp .8s .3s ease both;}
+.btn-primary{background:var(--blush);color:var(--white);padding:15px 34px;border-radius:50px;font-size:14px;font-weight:500;text-decoration:none;transition:all .3s;box-shadow:0 8px 28px rgba(196,89,107,0.28);}
+.btn-primary:hover{background:var(--dark);transform:translateY(-2px);}
+.btn-ghost{color:var(--dark);font-size:14px;font-weight:500;text-decoration:none;padding:15px 0;border-bottom:1px solid var(--dark);transition:color .3s,border-color .3s;}
+.btn-ghost:hover{color:var(--blush);border-color:var(--blush);}
+.hero-stats{display:flex;gap:40px;margin-top:52px;padding-top:40px;border-top:1px solid rgba(196,89,107,0.15);animation:fadeUp .8s .4s ease both;}
+.stat-n{font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:300;color:var(--blush);line-height:1;}
+.stat-l{font-size:11.5px;color:var(--warm-gray);margin-top:5px;}
+.hero-right{position:relative;overflow:hidden;}
+.hero-img{width:100%;height:100%;object-fit:cover;display:block;animation:fadeIn 1.2s .2s ease both;}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(135deg,rgba(196,89,107,0.14) 0%,transparent 55%);}
+.hero-badge{position:absolute;bottom:48px;left:-20px;background:var(--white);padding:16px 24px;border-radius:14px;box-shadow:0 16px 48px rgba(0,0,0,0.12);display:flex;align-items:center;gap:12px;}
+.badge-pulse{width:8px;height:8px;border-radius:50%;background:#4CAF50;flex-shrink:0;animation:pulse 2s ease-in-out infinite;}
+.badge-text{font-size:13px;font-weight:500;color:var(--dark);}
+.badge-sub{font-size:11px;color:var(--warm-gray);margin-top:2px;}
+.hero-tag{position:absolute;top:52px;right:28px;background:var(--blush);color:var(--white);padding:10px 18px;border-radius:10px;font-size:11.5px;font-weight:500;letter-spacing:.05em;animation:float 4s ease-in-out infinite;}
+
+.section{padding:100px 80px;}
+.sec-hd{text-align:center;margin-bottom:64px;}
+.sec-tag{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--blush);margin-bottom:14px;}
+.sec-tag::before,.sec-tag::after{content:'';display:block;width:20px;height:1px;background:currentColor;opacity:.5;}
+.sec-title{font-family:'Cormorant Garamond',serif;font-size:clamp(32px,3.8vw,54px);font-weight:300;line-height:1.1;color:var(--dark);}
+.sec-title em{font-style:italic;color:var(--blush);}
+
+.mv-section{background:var(--dark);padding:0;overflow:hidden;}
+.mv-top{display:grid;grid-template-columns:1fr 1fr;}
+.mv-img-col{position:relative;min-height:520px;overflow:hidden;}
+.mv-img-col img{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(.82);}
+.mv-img-overlay{position:absolute;inset:0;background:linear-gradient(to right,rgba(42,31,31,.55) 0%,transparent 75%);}
+.mv-text-col{padding:80px 70px;display:flex;flex-direction:column;justify-content:center;}
+.mv-rule{width:40px;height:1px;background:var(--gold);margin-bottom:36px;}
+.mv-quote{font-family:'Cormorant Garamond',serif;font-size:clamp(26px,2.8vw,42px);font-weight:300;line-height:1.3;color:var(--white);margin-bottom:28px;}
+.mv-quote em{font-style:italic;color:var(--blush-light);}
+.mv-body{font-size:14.5px;line-height:1.9;color:rgba(255,255,255,.48);margin-bottom:24px;}
+.mv-cards{display:grid;grid-template-columns:repeat(3,1fr);}
+.mv-card{padding:52px 44px;border-top:1px solid rgba(255,255,255,.07);border-right:1px solid rgba(255,255,255,.07);}
+.mv-card:last-child{border-right:none;}
+.mv-card-num{font-family:'Cormorant Garamond',serif;font-size:36px;font-weight:300;color:rgba(196,89,107,.25);line-height:1;margin-bottom:16px;}
+.mv-card-tag{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:12px;display:block;}
+.mv-card-title{font-family:'Cormorant Garamond',serif;font-size:21px;font-weight:600;color:var(--white);margin-bottom:12px;}
+.mv-card-body{font-size:13.5px;line-height:1.8;color:rgba(255,255,255,.42);}
+
+.doctor-section{padding:120px 80px;background:var(--cream);}
+.doc-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:400px 1fr;gap:80px;align-items:start;}
+.doc-img-wrap{position:relative;}
+.doc-img{width:100%;border-radius:20px;object-fit:cover;display:block;box-shadow:0 32px 80px rgba(42,31,31,.13);}
+.doc-cert-card{margin-top:16px;background:var(--white);border-radius:14px;padding:18px 22px;border:1px solid rgba(196,89,107,.1);}
+.doc-cert-label{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--warm-gray);display:block;margin-bottom:5px;}
+.doc-cert-value{font-size:13.5px;font-weight:500;color:var(--dark);}
+.doc-name{font-family:'Cormorant Garamond',serif;font-size:clamp(38px,3.8vw,60px);font-weight:300;line-height:1.05;color:var(--dark);margin-bottom:6px;}
+.doc-name em{font-style:italic;color:var(--blush);}
+.doc-role{font-size:13px;color:var(--blush);font-weight:500;letter-spacing:.06em;text-transform:uppercase;margin-bottom:28px;display:flex;align-items:center;gap:10px;}
+.doc-role::before{content:'';width:22px;height:1px;background:var(--blush);}
+.doc-bio{font-size:15px;line-height:1.85;color:var(--warm-gray);margin-bottom:36px;}
+.cred-title{font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--dark);margin-bottom:18px;}
+.cred-list{list-style:none;display:flex;flex-direction:column;gap:13px;}
+.cred-item{display:flex;gap:14px;align-items:flex-start;}
+.cred-dot{width:4px;height:4px;border-radius:50%;background:var(--blush);flex-shrink:0;margin-top:8px;}
+.cred-text{font-size:14px;color:var(--dark);line-height:1.65;}
+.doc-badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:32px;}
+.doc-badge{padding:7px 16px;border-radius:30px;border:1px solid rgba(196,89,107,0.2);font-size:12px;color:var(--blush);font-weight:500;letter-spacing:.03em;}
+
+.srv-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;max-width:1100px;margin:0 auto;}
+.srv-card{background:var(--white);border-radius:20px;overflow:hidden;border:1px solid rgba(196,89,107,0.08);transition:transform .4s,box-shadow .4s;}
+.srv-card:hover{transform:translateY(-5px);box-shadow:0 24px 72px rgba(42,31,31,.1);}
+.card-iw{overflow:hidden;position:relative;}
+.card-img{width:100%;height:220px;object-fit:cover;display:block;transition:transform .6s;}
+.srv-card:hover .card-img{transform:scale(1.04);}
+.card-badge{position:absolute;top:16px;left:16px;background:var(--blush);color:var(--white);font-size:10.5px;font-weight:500;letter-spacing:.07em;padding:5px 13px;border-radius:20px;text-transform:uppercase;}
+.card-body{padding:34px 38px;}
+.card-title{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:600;color:var(--dark);margin-bottom:6px;}
+.card-sub{font-size:13px;color:var(--blush);font-style:italic;margin-bottom:16px;}
+.card-desc{font-size:13.5px;line-height:1.85;color:var(--warm-gray);margin-bottom:20px;padding-bottom:20px;border-bottom:1px solid rgba(196,89,107,0.1);}
+.card-desc strong{color:var(--dark);font-weight:500;}
+.srv-list{list-style:none;}
+.srv-item{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid rgba(196,89,107,0.07);}
+.srv-item:last-child{border-bottom:none;}
+.item-n{font-size:14px;color:var(--dark);}
+.item-note{font-size:11px;color:var(--warm-gray);margin-top:2px;font-style:italic;}
+.item-p{font-size:14px;font-weight:500;color:var(--blush);white-space:nowrap;margin-left:16px;}
+
+.skin-sec{padding:100px 80px;background:var(--blush-pale);}
+.skin-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start;}
+.skin-imgs{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.sk-img{width:100%;border-radius:14px;object-fit:cover;display:block;}
+.sk-content .sec-title{text-align:left;margin-bottom:24px;}
+.sk-grp{margin-bottom:28px;}
+.sk-lbl{font-size:10.5px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--blush);margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid rgba(196,89,107,0.2);}
+.sk-desc{font-size:13.5px;line-height:1.85;color:var(--warm-gray);margin-bottom:14px;}
+.sk-desc strong{color:var(--dark);}
+.sk-item{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid rgba(196,89,107,0.08);}
+.sk-item:last-child{border-bottom:none;}
+.sk-nm{font-size:14px;color:var(--dark);}
+.sk-pr{font-size:14px;font-weight:500;color:var(--blush);}
+
+.combo-sec{background:var(--dark);padding:100px 80px;position:relative;overflow:hidden;}
+.combo-sec::before{content:'';position:absolute;top:-140px;right:-140px;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(196,89,107,0.08) 0%,transparent 70%);pointer-events:none;}
+.combo-sec .sec-title{color:var(--white);}
+.combo-sec .sec-tag{color:var(--gold);}
+.combo-sec .sec-tag::before,.combo-sec .sec-tag::after{opacity:.3;background:var(--gold);}
+.tabs{display:flex;gap:10px;justify-content:center;margin-bottom:48px;flex-wrap:wrap;}
+.tab-btn{padding:10px 26px;border-radius:30px;font-size:13px;font-weight:500;border:1px solid rgba(255,255,255,.15);color:rgba(255,255,255,.5);background:transparent;transition:all .3s;}
+.tab-btn.on,.tab-btn:hover{background:var(--blush);border-color:var(--blush);color:var(--white);}
+.c-panel{display:none;}
+.c-panel.on{display:grid;grid-template-columns:repeat(3,1fr) 1.3fr;gap:18px;max-width:1200px;margin:0 auto;align-items:start;}
+.c-panel-da{display:none;}
+.c-panel-da.on{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:1200px;margin:0 auto;}
+.cc{background:rgba(255,255,255,.04);border-radius:18px;padding:34px 30px;border:1px solid rgba(255,255,255,.08);transition:all .4s;}
+.cc:hover{background:rgba(255,255,255,.08);transform:translateY(-4px);}
+.cc-n{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:400;color:var(--white);margin-bottom:8px;line-height:1.3;}
+.cc-d{font-size:12px;color:rgba(255,255,255,.38);margin-bottom:28px;line-height:1.6;}
+.cc-p{font-family:'Cormorant Garamond',serif;font-size:38px;font-weight:300;color:var(--gold);line-height:1;}
+.cc-p span{font-size:16px;}
+.cc-feat{background:var(--blush);border-color:var(--blush);padding:42px 34px;}
+.cc-feat:hover{background:#B8485A;}
+.cc-feat .cc-n{font-size:24px;}
+.cc-feat .cc-d{color:rgba(255,255,255,.7);}
+.cc-feat .cc-p{color:var(--white);font-size:48px;}
+.cc-badge{display:inline-block;background:var(--gold);color:var(--dark);font-size:10.5px;font-weight:500;letter-spacing:.07em;text-transform:uppercase;padding:4px 12px;border-radius:20px;margin-bottom:16px;}
+.cc-inc{margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,.18);}
+.cc-inc-item{font-size:13px;color:rgba(255,255,255,.82);display:flex;align-items:center;gap:10px;margin-bottom:8px;}
+.cc-inc-item::before{content:'';display:block;width:12px;height:1px;background:rgba(255,255,255,.4);flex-shrink:0;}
+
+.gallery-sec{padding:100px 80px;}
+.gallery-grid{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:240px 240px;gap:12px;max-width:1200px;margin:0 auto;}
+.g-img{width:100%;height:100%;object-fit:cover;border-radius:14px;display:block;transition:transform .5s,filter .5s;}
+.g-img:hover{transform:scale(1.02);filter:brightness(1.05);}
+.g1{grid-row:1/3;}
+
+/* ── BEFORE / AFTER ── */
+.ba-sec{background:var(--dark);padding:100px 80px;overflow:hidden;position:relative;}
+.ba-sec::before{content:'';position:absolute;top:-200px;left:-200px;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(196,89,107,0.07) 0%,transparent 70%);pointer-events:none;}
+.ba-sec .sec-title{color:var(--white);}
+.ba-sec .sec-tag{color:var(--gold);}
+.ba-sec .sec-tag::before,.ba-sec .sec-tag::after{background:var(--gold);opacity:.3;}
+.ba-sec .sec-hd p{font-size:13.5px;color:rgba(255,255,255,.38);margin-top:12px;}
+.ba-filters{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:52px;}
+.ba-filter{padding:8px 20px;border-radius:30px;font-size:12px;font-weight:500;border:1px solid rgba(255,255,255,.14);color:rgba(255,255,255,.48);background:transparent;transition:all .3s;letter-spacing:.04em;}
+.ba-filter.on,.ba-filter:hover{background:var(--blush);border-color:var(--blush);color:var(--white);}
+.ba-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:1200px;margin:0 auto;}
+.ba-card{background:rgba(255,255,255,.04);border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.08);transition:transform .4s,box-shadow .4s;}
+.ba-card:hover{transform:translateY(-4px);box-shadow:0 20px 56px rgba(0,0,0,.35);}
+.ba-card.hidden{display:none;}
+.ba-slider{position:relative;width:100%;aspect-ratio:3/4;overflow:hidden;user-select:none;touch-action:none;}
+.ba-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;display:block;}
+.ba-img.after{clip-path:inset(0 50% 0 0);transition:none;}
+.ba-label{position:absolute;top:12px;font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:4px;z-index:3;}
+.ba-label.before{left:12px;background:rgba(42,31,31,.65);color:rgba(255,255,255,.8);}
+.ba-label.after{right:12px;background:var(--blush);color:var(--white);}
+.ba-divider{position:absolute;top:0;bottom:0;left:50%;width:2px;background:rgba(255,255,255,.9);z-index:4;transform:translateX(-50%);pointer-events:none;}
+.ba-handle{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:36px;height:36px;background:var(--white);border-radius:50%;z-index:5;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.25);pointer-events:none;}
+.ba-handle svg{width:16px;height:16px;fill:none;stroke:var(--blush);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+.ba-info{padding:18px 20px 22px;}
+.ba-service{display:inline-block;font-size:10.5px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--blush-light);margin-bottom:8px;}
+.ba-stars{color:var(--gold);font-size:12px;letter-spacing:2px;margin-bottom:7px;}
+.ba-quote{font-size:12.5px;line-height:1.7;color:rgba(255,255,255,.45);font-style:italic;}
+.ba-dots{display:flex;gap:7px;justify-content:center;margin-top:40px;}
+.ba-dot{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.2);transition:all .3s;}
+.ba-dot.on{background:var(--blush);width:22px;border-radius:4px;}
+
+.ct-sec{padding:100px 80px;}
+.ct-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+.ct-left .sec-title{text-align:left;}
+.ct-desc{font-size:15px;color:var(--warm-gray);line-height:1.85;margin:22px 0 36px;}
+.ct-items{display:flex;flex-direction:column;gap:0;}
+.ct-item{display:flex;align-items:flex-start;gap:0;padding:16px 0;border-bottom:1px solid rgba(196,89,107,0.1);}
+.ct-item:last-child{border-bottom:none;}
+.ct-item-label{font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--warm-gray);width:90px;flex-shrink:0;padding-top:2px;}
+.ct-item-val{font-size:14px;color:var(--dark);font-weight:500;line-height:1.5;}
+.ct-form{background:var(--white);border-radius:24px;padding:44px;box-shadow:0 16px 56px rgba(42,31,31,.07);}
+.ft-label{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:400;color:var(--dark);margin-bottom:6px;}
+.ft-sub{font-size:13px;color:var(--warm-gray);margin-bottom:28px;}
+.fg{margin-bottom:16px;}
+.fg label{display:block;font-size:10.5px;font-weight:500;letter-spacing:.07em;color:var(--warm-gray);text-transform:uppercase;margin-bottom:7px;}
+.fg input,.fg select,.fg textarea{width:100%;padding:13px 15px;border:1.5px solid rgba(196,89,107,.13);border-radius:10px;background:var(--cream);font-family:'DM Sans',sans-serif;font-size:14px;color:var(--dark);outline:none;transition:border-color .3s;-webkit-appearance:none;appearance:none;}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--blush);}
+.fg textarea{height:86px;resize:none;}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.f-submit{width:100%;padding:15px;background:var(--blush);color:var(--white);border:none;border-radius:50px;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;margin-top:8px;transition:all .3s;box-shadow:0 8px 24px rgba(196,89,107,.28);}
+.f-submit:hover{background:var(--dark);transform:translateY(-2px);}
+
+.map-box{margin-top:28px;border-radius:16px;overflow:hidden;box-shadow:0 8px 32px rgba(42,31,31,.12);border:1px solid rgba(196,89,107,0.12);}
+.map-box iframe{display:block;width:100%;height:220px;border:none;}
+
+footer{background:var(--dark);padding:68px 80px 36px;}
+.ft-top{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:56px;padding-bottom:48px;border-bottom:1px solid rgba(255,255,255,.07);}
+.fl{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:300;color:var(--white);margin-bottom:8px;}
+.fl em{color:var(--blush);font-style:italic;}
+.ftag{font-size:11.5px;letter-spacing:.09em;color:rgba(255,255,255,.26);margin-bottom:20px;text-transform:uppercase;}
+.ft-quote{font-size:13px;color:rgba(255,255,255,.3);line-height:1.75;max-width:300px;margin-bottom:24px;font-style:italic;}
+.soc{display:flex;gap:8px;}
+.soc a{padding:8px 18px;border-radius:30px;border:1px solid rgba(255,255,255,.12);color:rgba(255,255,255,.5);font-size:12px;text-decoration:none;transition:all .3s;}
+.soc a:hover{border-color:var(--blush);color:var(--blush);}
+.fc-t{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.26);margin-bottom:18px;font-weight:500;}
+.fc ul{list-style:none;display:flex;flex-direction:column;gap:11px;}
+.fc ul a{font-size:13.5px;color:rgba(255,255,255,.46);text-decoration:none;transition:color .3s;line-height:1.5;}
+.fc ul a:hover{color:var(--blush);}
+.ft-bot{display:flex;justify-content:space-between;align-items:center;padding-top:28px;}
+.ft-copy{font-size:11.5px;color:rgba(255,255,255,.2);}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px);}to{opacity:1;transform:none;}}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.4;}}
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .8s ease,transform .8s ease;}
+.reveal.visible{opacity:1;transform:none;}
+.d1{transition-delay:.1s;}.d2{transition-delay:.2s;}.d3{transition-delay:.3s;}
+
+@media(max-width:1024px){
+  nav{padding:0 24px;}
+  .nav-links{display:none;}
+  .nav-cta{display:none;}
+  .nav-hamburger{display:flex;}
+  .nav-drawer{display:block;}
+  .addr-strip{padding:12px 24px;gap:20px;}
+  .hero{grid-template-columns:1fr;}
+  .hero-left{padding:52px 32px 40px;}
+  .hero-right{height:52vw;min-height:320px;}
+  .hero-badge{left:20px;bottom:24px;}
+  .doc-inner{grid-template-columns:1fr;gap:40px;}
+  .doc-img-wrap{max-width:380px;}
+  .mv-top{grid-template-columns:1fr;}.mv-img-col{min-height:280px;}
+  .mv-text-col{padding:52px 32px;}
+  .mv-cards{grid-template-columns:1fr;}.mv-card{border-right:none;}
+  .section,.doctor-section,.gallery-sec{padding:72px 32px;}
+  .skin-sec,.combo-sec,.ba-sec,.ct-sec{padding:72px 32px;}
+  .srv-grid{grid-template-columns:1fr;gap:20px;}
+  .skin-inner{grid-template-columns:1fr;gap:40px;}
+  .c-panel.on{grid-template-columns:1fr 1fr;}.c-panel-da.on{grid-template-columns:1fr 1fr;}
+  .ba-grid{grid-template-columns:1fr 1fr;}
+  .gallery-grid{grid-template-columns:1fr 1fr;grid-template-rows:auto;}.g1{grid-row:auto;height:220px;}
+  .g-img{height:220px;}
+  .ct-inner{grid-template-columns:1fr;gap:48px;}
+  footer{padding:52px 32px 28px;}
+  .ft-top{grid-template-columns:1fr 1fr;gap:40px;}
+  .ft-bot{flex-direction:column;gap:6px;text-align:center;}
+}
+@media(max-width:640px){
+  nav{padding:0 16px;height:60px;}
+  .nav-drawer{top:60px;}
+  .addr-strip{padding:10px 16px;gap:12px;justify-content:flex-start;}
+  .addr-sep{display:none;}
+  .addr-item:not(:first-child){display:none;}
+  .hero{min-height:auto;}
+  .hero-left{padding:40px 20px 32px;}
+  .hero-right{height:72vw;}
+  .hero-badge{display:none;}
+  .hero-tag{display:none;}
+  .hero-stats{gap:24px;flex-wrap:wrap;}
+  .stat-n{font-size:30px;}
+  .hero-btns{flex-direction:column;align-items:flex-start;gap:12px;}
+  .btn-primary,.btn-ghost{width:100%;text-align:center;}
+  .btn-ghost{padding:14px 0;}
+  .section{padding:56px 20px;}
+  .doctor-section{padding:56px 20px;}
+  .sec-hd{margin-bottom:44px;}
+  .doc-img-wrap{max-width:100%;}
+  .doc-name{font-size:38px;}
+  .doc-bio{font-size:14px;}
+  .skin-sec{padding:56px 20px;}
+  .skin-imgs{grid-template-columns:1fr 1fr;}
+  .sk-img{height:140px !important;}
+  .combo-sec{padding:56px 20px;}
+  .c-panel.on,.c-panel-da.on{grid-template-columns:1fr;}
+  .gallery-sec{padding:56px 20px;}
+  .gallery-grid{grid-template-columns:1fr 1fr;gap:8px;}
+  .g-img,.g1{height:160px !important;grid-row:auto;}
+  .ba-sec{padding:56px 20px;}
+  .ba-grid{grid-template-columns:1fr;}
+  .ba-slider{aspect-ratio:4/5;}
+  .ct-sec{padding:56px 20px;}
+  .ct-form{padding:28px 20px;}
+  .fr{grid-template-columns:1fr;}
+  footer{padding:44px 20px 24px;}
+  .ft-top{grid-template-columns:1fr;gap:32px;}
+  .ft-bot{flex-direction:column;gap:6px;text-align:center;}
+  .mv-text-col{padding:40px 20px;}
+  .mv-quote{font-size:24px;}
+  .mv-card{padding:36px 24px;}
+  .mv-cards{grid-template-columns:1fr;}
+  .map-box iframe{height:180px;}
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav>
+  <a class="nav-logo" href="#">BS <span>Mai Anh</span></a>
+  <ul class="nav-links">
+    <li><a href="#bac-si">Bác Sĩ</a></li>
+    <li><a href="#su-menh">Sứ Mệnh</a></li>
+    <li><a href="#dich-vu">Dịch Vụ</a></li>
+    <li><a href="#combo">Combo</a></li>
+    <li><a href="#ket-qua">Kết Quả</a></li>
+    <li><a href="#lien-he">Liên Hệ</a></li>
+  </ul>
+  <a class="nav-cta" href="#lien-he">Đặt Lịch Ngay</a>
+  <button class="nav-hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="nav-drawer" id="drawer">
+  <ul>
+    <li><a href="#bac-si" onclick="closeDrawer()">Bác Sĩ</a></li>
+    <li><a href="#su-menh" onclick="closeDrawer()">Sứ Mệnh</a></li>
+    <li><a href="#dich-vu" onclick="closeDrawer()">Dịch Vụ</a></li>
+    <li><a href="#combo" onclick="closeDrawer()">Combo</a></li>
+    <li><a href="#ket-qua" onclick="closeDrawer()">Kết Quả</a></li>
+    <li><a href="#lien-he" onclick="closeDrawer()">Liên Hệ</a></li>
+  </ul>
+  <a class="drawer-cta" href="#lien-he" onclick="closeDrawer()">Đặt Lịch Tư Vấn Miễn Phí</a>
+</div>
+
+<div class="addr-strip">
+  <div class="addr-item">
+    <div class="addr-line"></div>
+    <div>
+      <span class="addr-label">Địa Chỉ</span>
+      <span class="addr-value">S103 Vinhomes Ocean Park, Gia Lâm, Hà Nội</span>
+    </div>
+  </div>
+  <div class="addr-sep"></div>
+  <div class="addr-item">
+    <div>
+      <span class="addr-label">Giờ Làm Việc</span>
+      <span class="addr-value">Thứ 2 – Thứ 7 · 9:00 – 18:00</span>
+    </div>
+  </div>
+  <div class="addr-sep"></div>
+  <div class="addr-item">
+    <div>
+      <span class="addr-label">Liên Hệ</span>
+      <span class="addr-value">Zalo 0968 582 613</span>
+    </div>
+  </div>
+</div>
+
+<section class="hero">
+  <div class="hero-left">
+    <div class="eyebrow">Thẩm Mỹ Nội Khoa · Chăm Sóc Da Chuyên Sâu</div>
+    <h1 class="hero-title">Vẻ Đẹp<br>Tự Nhiên,<br><em>Tự Tin</em> Tỏa Sáng</h1>
+    <p class="hero-desc">Phòng khám BS Mai Anh – nơi mỗi phác đồ được cá nhân hoá từ kiến thức y khoa chuyên sâu, mang lại vẻ đẹp tự nhiên và bền vững cho từng khách hàng.</p>
+    <div class="hero-btns">
+      <a class="btn-primary" href="#lien-he">Tư Vấn Miễn Phí</a>
+      <a class="btn-ghost" href="#bac-si">Về Bác Sĩ</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-n">5+</div><div class="stat-l">Năm kinh nghiệm</div></div>
+      <div><div class="stat-n">1K+</div><div class="stat-l">Khách hàng</div></div>
+      <div><div class="stat-n">99%</div><div class="stat-l">Hài lòng</div></div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img class="hero-img" src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?w=900&q=80&fit=crop" alt="Phòng khám BS Mai Anh">
+    <div class="hero-overlay"></div>
+    <div class="hero-badge">
+      <div class="badge-pulse"></div>
+      <div>
+        <div class="badge-text">Đang nhận lịch tư vấn</div>
+        <div class="badge-sub">Phản hồi trong 30 phút</div>
+      </div>
+    </div>
+    <div class="hero-tag">Filler · Botox · Meso</div>
+  </div>
+</section>
+
+<section class="doctor-section" id="bac-si">
+  <div class="doc-inner">
+    <div class="doc-img-wrap reveal">
+      <img class="doc-img" style="height:560px;" src="maianh.jpg" alt="Bác sĩ Mai Anh">
+      <div class="doc-cert-card">
+        <span class="doc-cert-label">Chứng chỉ nổi bật</span>
+        <div class="doc-cert-value">Inno-Aesthetic Advanced · Bệnh viện Da liễu Trung ương</div>
+      </div>
+    </div>
+    <div class="doc-content reveal d1">
+      <div class="sec-tag" style="justify-content:flex-start;">Đội Ngũ Chuyên Môn</div>
+      <h2 class="doc-name">Bác Sĩ<br><em>Mai Anh</em></h2>
+      <div class="doc-role">Bác Sĩ Chuyên Khoa Da Liễu & Thẩm Mỹ Nội Khoa</div>
+      <p class="doc-bio">Tốt nghiệp Đại học Y Hà Nội, BS Mai Anh đã dành nhiều năm đào tạo chuyên sâu tại các cơ sở uy tín hàng đầu Việt Nam và tham gia các hội thảo khoa học quốc tế. Với triết lý "vẻ đẹp đến từ sự cân bằng và tự nhiên", bác sĩ luôn lắng nghe và xây dựng phác đồ cá nhân hoá cho từng khách hàng.</p>
+      <div class="cred-title">Bằng Cấp & Chứng Chỉ</div>
+      <ul class="cred-list">
+        <li class="cred-item"><div class="cred-dot"></div><div class="cred-text">Bác sĩ đa khoa tốt nghiệp <strong>Đại học Y Hà Nội</strong></div></li>
+        <li class="cred-item"><div class="cred-dot"></div><div class="cred-text">Chứng chỉ đào tạo liên tục tại <strong>Bệnh viện Da liễu Trung ương</strong></div></li>
+        <li class="cred-item"><div class="cred-dot"></div><div class="cred-text">Chứng chỉ đào tạo liên tục tại <strong>Đại học Y Dược TP. Hồ Chí Minh</strong></div></li>
+        <li class="cred-item"><div class="cred-dot"></div><div class="cred-text">Chứng chỉ kỹ thuật tiêm thẩm mỹ nội khoa nâng cao <strong>Inno-Aesthetic</strong></div></li>
+        <li class="cred-item"><div class="cred-dot"></div><div class="cred-text"><strong>5 năm kinh nghiệm</strong> trong điều trị da liễu & thẩm mỹ nội khoa</div></li>
+        <li class="cred-item"><div class="cred-dot"></div><div class="cred-text">Cập nhật kiến thức tại các <strong>hội thảo khoa học trong nước & quốc tế</strong></div></li>
+        <li class="cred-item"><div class="cred-dot"></div><div class="cred-text">Chuyên sâu kỹ thuật <strong>Multi-Layer</strong> – căn chỉnh đa tầng, cá nhân hoá theo từng cấu trúc khuôn mặt</div></li>
+      </ul>
+      <div class="doc-badges">
+        <div class="doc-badge">Filler HA</div>
+        <div class="doc-badge">Botox</div>
+        <div class="doc-badge">Mesotherapy</div>
+        <div class="doc-badge">Chemical Peel</div>
+        <div class="doc-badge">Multi-Layer</div>
+        <div class="doc-badge">Inno-Aesthetic</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="mv-section" id="su-menh">
+  <div class="mv-top">
+    <div class="mv-img-col">
+      <img src="hoithao_1.jpg" alt="Sứ mệnh BS Mai Anh">
+      <div class="mv-img-overlay"></div>
+    </div>
+    <div class="mv-text-col reveal">
+      <div class="sec-tag" style="color:var(--gold);justify-content:flex-start;">Tầm Nhìn & Sứ Mệnh</div>
+      <div class="mv-rule"></div>
+      <div class="mv-quote">"Bằng tất cả sự chân thành, tôi muốn mang đến cho mỗi người niềm hạnh phúc khi <em>hoàn thiện bản thân</em> mỗi ngày."</div>
+      <p class="mv-body">Phòng khám BS Mai Anh được sinh ra với niềm tin: vẻ đẹp thực sự không cần che giấu hay thay thế – mà cần được khơi dậy và cân bằng. Mỗi khách hàng được lắng nghe như một cá nhân, không phải một ca điều trị.</p>
+      <p class="mv-body" style="margin-bottom:0;">Không ngừng cập nhật phương pháp mới, công nghệ hiệu quả – đó là cam kết với từng người tin tưởng đặt vẻ đẹp vào tay mình.</p>
+    </div>
+  </div>
+  <div class="mv-cards">
+    <div class="mv-card reveal">
+      <div class="mv-card-num">01</div>
+      <span class="mv-card-tag">Sứ Mệnh</span>
+      <div class="mv-card-title">Mang Lại Vẻ Đẹp Thực</div>
+      <p class="mv-card-body">Giúp mỗi khách hàng chạm đến phiên bản tốt nhất của chính mình – tự nhiên, tự tin và bền vững – thông qua phác đồ cá nhân hoá từ kiến thức y khoa và thẩm mỹ tinh tế.</p>
+    </div>
+    <div class="mv-card reveal d1">
+      <div class="mv-card-num">02</div>
+      <span class="mv-card-tag">Tầm Nhìn</span>
+      <div class="mv-card-title">Dẫn Đầu Thẩm Mỹ Nội Khoa</div>
+      <p class="mv-card-body">Trở thành địa chỉ thẩm mỹ nội khoa uy tín, nơi khách hàng được chăm sóc bởi bác sĩ chuyên môn cao, sản phẩm chính hãng và an toàn đặt lên hàng đầu.</p>
+    </div>
+    <div class="mv-card reveal d2">
+      <div class="mv-card-num">03</div>
+      <span class="mv-card-tag">Giá Trị Cốt Lõi</span>
+      <div class="mv-card-title">An Toàn · Chân Thành · Tận Tâm</div>
+      <p class="mv-card-body">An toàn là tiêu chí không thỏa hiệp. Chân thành trong từng tư vấn, không ép dịch vụ. Tận tâm theo dõi kết quả và đồng hành sau mỗi liệu trình.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="dich-vu">
+  <div class="sec-hd reveal">
+    <div class="sec-tag">Dịch Vụ Chuyên Sâu</div>
+    <h2 class="sec-title">Dịch Vụ <em>Căn Chỉnh</em></h2>
+  </div>
+  <div class="srv-grid">
+    <div class="srv-card reveal d1">
+      <div class="card-iw">
+        <img class="card-img" src="filler_ha.png?w=700&q=80&fit=crop" alt="Filler HA">
+        <div class="card-badge">Cao Cấp</div>
+      </div>
+      <div class="card-body">
+        <div class="card-title">Filler HA</div>
+        <div class="card-sub">Làm đầy Má, Thái dương, Trũng mắt, Rãnh cười, Cằm, Môi...</div>
+        <p class="card-desc">Filler Hyaluronic Acid (HA) là kỹ thuật tiêm chất làm đầy an toàn, không phẫu thuật, giúp <strong>tái tạo thể tích và cấu trúc khuôn mặt</strong> một cách tự nhiên. Tại phòng khám BS Mai Anh, mỗi ca filler được phân tích theo kỹ thuật <strong>Multi-Layer</strong> – căn chỉnh đa tầng cá nhân hoá, kết quả hài hoà, không lộ, không cứng. Hiệu quả duy trì <strong>12–18 tháng</strong>.</p>
+        <ul class="srv-list">
+          <li class="srv-item">
+            <div><div class="item-n">Filler Dòng Hàn</div><div class="item-note">Chất lượng cao, an toàn, được chứng nhận</div></div>
+            <div class="item-p">2.500K/CC</div>
+          </li>
+          <li class="srv-item">
+            <div><div class="item-n">Filler Thụy Điển / Thụy Sĩ</div><div class="item-note">Nhập khẩu chính hãng cao cấp</div></div>
+            <div class="item-p">7.000K/CC</div>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="srv-card reveal d2">
+      <div class="card-iw">
+        <img class="card-img" src="masseter-botox.png?w=700&q=80&fit=crop" alt="Botox">
+        <div class="card-badge">Phổ Biến</div>
+      </div>
+      <div class="card-body">
+        <div class="card-title">Botox</div>
+        <div class="card-sub">Xóa nhăn, thon gọn hàm, giảm mồ hôi hiệu quả cao</div>
+        <p class="card-desc">Botox sử dụng <strong>Botulinum Toxin type A</strong> được FDA Hoa Kỳ chứng nhận, thư giãn cơ có chọn lọc – xoá mờ nếp nhăn, tạo hình khuôn mặt và điều trị tăng tiết mồ hôi. Kỹ thuật tiêm chính xác của BS Mai Anh mang lại kết quả <strong>tự nhiên, biểu cảm linh hoạt</strong>. Hiệu quả thấy rõ sau <strong>7–14 ngày</strong>, duy trì 4–6 tháng.</p>
+        <ul class="srv-list">
+          <li class="srv-item"><div class="item-n">Thon gọn hàm</div><div class="item-p">2.500K</div></li>
+          <li class="srv-item"><div class="item-n">Xoá nhăn trán</div><div class="item-p">1.500K</div></li>
+          <li class="srv-item"><div class="item-n">Xoá nhăn đuôi mắt + cau mày</div><div class="item-p">1.500K</div></li>
+          <li class="srv-item"><div class="item-n">Giảm mồ hôi nách / tay</div><div class="item-p">3.000K</div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="skin-sec" id="cham-soc-da">
+  <div class="skin-inner">
+    <div class="skin-imgs reveal">
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <img class="sk-img" style="height:280px;" src="skin_care.png?w=400&q=80&fit=crop" alt="Mesotherapy">
+        <img class="sk-img" style="height:160px;" src="https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?w=400&q=80&fit=crop" alt="Skincare">
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px;padding-top:44px;">
+        <img class="sk-img" style="height:160px;" src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=400&q=80&fit=crop" alt="Chemical Peel">
+        <img class="sk-img" style="height:280px;" src="peel_da.jpg" alt="Chăm sóc da">
+      </div>
+    </div>
+    <div class="sk-content reveal d1">
+      <div class="sec-tag" style="justify-content:flex-start;">Chuyên Khoa Da Liễu</div>
+      <h2 class="sec-title">Dịch Vụ<br><em>Chăm Sóc Da</em></h2>
+      <div style="height:20px;"></div>
+      <div class="sk-grp">
+        <div class="sk-lbl">Mesotherapy</div>
+        <p class="sk-desc">Kỹ thuật <strong>tiêm dưỡng chất trực tiếp vào trung bì da</strong> – tầng nuôi dưỡng tế bào. Khác kem bôi chỉ thẩm thấu bề mặt, Meso đưa dưỡng chất đến đúng nơi cần, mang lại da cấp ẩm sâu, căng bóng và phục hồi từ bên trong.</p>
+        <div class="sk-item"><span class="sk-nm">Meso cấp ẩm, căng bóng</span><span class="sk-pr">1.500K</span></div>
+        <div class="sk-item"><span class="sk-nm">Meso sáng da, mờ thâm nám</span><span class="sk-pr">1.500K</span></div>
+        <div class="sk-item"><span class="sk-nm">Meso phục hồi, trẻ hoá</span><span class="sk-pr">2.500K</span></div>
+        <div class="sk-item"><span class="sk-nm">BAP (Biorevitalizer)</span><span class="sk-pr">4.500K</span></div>
+      </div>
+      <div class="sk-grp">
+        <div class="sk-lbl">Chemical Peel</div>
+        <p class="sk-desc">Sử dụng <strong>axit y tế kiểm soát nồng độ chính xác</strong> để loại bỏ tế bào chết, thông tắc lỗ chân lông và kích thích tái tạo da. Da sáng đều, mụn giảm rõ sau mỗi liệu trình. An toàn cho cả da nhạy cảm.</p>
+        <div class="sk-item"><span class="sk-nm">Peel mụn</span><span class="sk-pr">750K</span></div>
+        <div class="sk-item"><span class="sk-nm">Peel sáng da</span><span class="sk-pr">750K</span></div>
+      </div>
+      <a class="btn-primary" href="#lien-he" style="display:inline-block;margin-top:8px;">Đặt Lịch Tư Vấn</a>
+    </div>
+  </div>
+</section>
+
+<section class="combo-sec" id="combo">
+  <div class="sec-hd reveal">
+    <div class="sec-tag" style="color:var(--gold);">Ưu Đãi Đặc Biệt</div>
+    <h2 class="sec-title">Gói <em style="color:var(--blush-light);">Combo</em> Tiết Kiệm</h2>
+  </div>
+  <div class="tabs reveal">
+    <button class="tab-btn on" onclick="swTab(this,'p1')">Combo Căn Chỉnh</button>
+    <button class="tab-btn" onclick="swTab(this,'p2')">Combo Chăm Sóc Da</button>
+  </div>
+  <div class="c-panel on" id="p1">
+    <div class="cc"><div class="cc-n">Vline Hàn</div><div class="cc-d">1 HA cằm + Botox gọn hàm · Tạo đường V-line sắc nét</div><div class="cc-p">4.000<span>K</span></div></div>
+    <div class="cc"><div class="cc-n">Bright Eyes</div><div class="cc-d">1 HA mắt + 2 meso Mắt · Xoá trũng, sáng vùng mắt</div><div class="cc-p">4.000<span>K</span></div></div>
+    <div class="cc"><div class="cc-n">Mid-face Lift</div><div class="cc-d">1 HA má giữa + 1 BAP · Nâng cơ, căng da tự nhiên</div><div class="cc-p">6.000<span>K</span></div></div>
+    <div class="cc cc-feat">
+      <div class="cc-badge">Best Value</div>
+      <div class="cc-n">Combo Fullface Hàn</div>
+      <div class="cc-d">Trọn gói toàn mặt – tái tạo toàn diện</div>
+      <div class="cc-p">12.000<span>K</span></div>
+      <div class="cc-inc">
+        <div class="cc-inc-item">Filler HA toàn mặt</div>
+        <div class="cc-inc-item">Botox căn chỉnh</div>
+        <div class="cc-inc-item">Tư vấn & theo dõi sau điều trị</div>
+      </div>
+    </div>
+  </div>
+  <div class="c-panel-da" id="p2">
+    <div class="cc"><div class="cc-n">Mụn Level 1</div><div class="cc-d">3 buổi Peel mụn · Phù hợp da mụn nhẹ – vừa</div><div class="cc-p">2.000<span>K</span></div></div>
+    <div class="cc"><div class="cc-n">Mụn Level 2</div><div class="cc-d">3 Peel + 3 Meso · Điều trị mụn & phục hồi sâu</div><div class="cc-p">5.000<span>K</span></div></div>
+    <div class="cc cc-feat">
+      <div class="cc-badge">Toàn Diện</div>
+      <div class="cc-n">Sáng · Bóng · Khoẻ</div>
+      <div class="cc-d">3 Peel sáng da + 3 Meso cấp ẩm</div>
+      <div class="cc-p">7.000<span>K</span></div>
+      <div class="cc-inc">
+        <div class="cc-inc-item">3 buổi Peel sáng da</div>
+        <div class="cc-inc-item">3 buổi Meso cấp ẩm</div>
+        <div class="cc-inc-item">Theo dõi phác đồ cá nhân</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="gallery-sec" id="thu-vien">
+  <div class="sec-hd reveal">
+    <div class="sec-tag">Thư Viện Ảnh</div>
+    <h2 class="sec-title">Không Gian <em>Phòng Khám</em></h2>
+  </div>
+  <div class="gallery-grid reveal">
+    <img class="g-img g1" src="https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=700&q=80&fit=crop" alt="Không gian phòng khám">
+    <img class="g-img" src="https://images.unsplash.com/photo-1487412912498-0447578fcca8?w=400&q=80&fit=crop" alt="Chăm sóc da">
+    <img class="g-img" src="https://images.unsplash.com/photo-1600334129128-685c5582fd35?w=400&q=80&fit=crop" alt="Skincare">
+    <img class="g-img" src="https://images.unsplash.com/photo-1519415510236-718bdfcd89c8?w=400&q=80&fit=crop" alt="Beauty treatment">
+    <img class="g-img" src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400&q=80&fit=crop" alt="Wellness">
+  </div>
+</section>
+
+<!--
+  ╔═══════════════════════════════════════════════════════════╗
+  ║  BEFORE / AFTER  –  Ảnh thực tế khách hàng              ║
+  ║                                                           ║
+  ║  Quy ước tên file:                                        ║
+  ║    filler_1   : trước = filler_1_0.png                   ║
+  ║                 sau   = filler_1_2.png   (ngoại lệ _0/_1)║
+  ║    tất cả còn lại: _1 = trước, _2 = sau                  ║
+  ║                                                           ║
+  ║  Nhóm filter:                                             ║
+  ║    filler   → filler_1…5                                  ║
+  ║    botox    → gonham_1, gonham_2                          ║
+  ║    mun      → mun_1, mun_2                                ║
+  ║    thammat  → thammat_1, thammat_2                        ║
+  ║    vline    → vline_1, vline_2                            ║
+  ╚═══════════════════════════════════════════════════════════╝
+-->
+<section class="ba-sec" id="ket-qua">
+  <div class="sec-hd reveal">
+    <div class="sec-tag" style="color:var(--gold);">Kết Quả Thực Tế</div>
+    <h2 class="sec-title">Trước &amp; <em style="color:var(--blush-light);">Sau</em> Điều Trị</h2>
+    <p>Kéo thanh giữa mỗi ảnh để so sánh · Ảnh khách hàng thực tế</p>
+  </div>
+
+  <div class="ba-filters reveal">
+    <button class="ba-filter on"  onclick="filterBA(this,'all')">Tất Cả</button>
+    <button class="ba-filter"     onclick="filterBA(this,'filler')">Filler HA</button>
+    <button class="ba-filter"     onclick="filterBA(this,'botox')">Botox – Gọn Hàm</button>
+    <button class="ba-filter"     onclick="filterBA(this,'mun')">Điều Trị Mụn</button>
+    <button class="ba-filter"     onclick="filterBA(this,'thammat')">Thâm Mắt</button>
+    <button class="ba-filter"     onclick="filterBA(this,'vline')">V-Line</button>
+  </div>
+
+  <div class="ba-grid reveal" id="baGrid">
+
+    <!-- FILLER 1 · trước=filler_1_0  sau=filler_1_1 -->
+    <div class="ba-card" data-cat="filler">
+      <div class="ba-slider">
+        <img class="ba-img before" src="filler_1_2.png" alt="Trước">
+        <img class="ba-img after"  src="filler_1_1.png" alt="Sau">
+        <span class="ba-label before">Trước</span><span class="ba-label after">Sau</span>
+        <div class="ba-divider"></div>
+        <div class="ba-handle"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/><polyline points="9 18 3 12 9 6" transform="translate(12 0)"/></svg></div>
+      </div>
+      <div class="ba-info">
+        <div class="ba-service">Filler HA – Ca 1</div>
+        <div class="ba-stars">★★★★★</div>
+        <div class="ba-quote">"Kết quả tự nhiên hơn mình nghĩ rất nhiều. BS tư vấn rất kỹ trước khi làm."</div>
+      </div>
+    </div>
+
+    <!-- FILLER 2 · trước=filler_2_1  sau=filler_2_2 -->
+    <div class="ba-card" data-cat="filler">
+      <div class="ba-slider">
+        <img class="ba-img before" src="filler_2_2.png" alt="Trước">
+        <img class="ba-img after"  src="filler_2_1.png" alt="Sau">
+        <span class="ba-label before">Trước</span><span class="ba-label after">Sau</span>
+        <div class="ba-divider"></div>
+        <div class="ba-handle"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/><polyline points="9 18 3 12 9 6" transform="translate(12 0)"/></svg></div>
+      </div>
+      <div class="ba-info">
+        <div class="ba-service">Filler HA – Ca 2</div>
+        <div class="ba-stars">★★★★★</div>
+        <div class="ba-quote">"Khuôn mặt cân đối hẳn, tự nhiên như không làm gì. Rất ưng!"</div>
+      </div>
+    </div>
+
+    <!-- FILLER 3 · trước=filler_3_1  sau=filler_3_2 -->
+    <div class="ba-card" data-cat="filler">
+      <div class="ba-slider">
+        <img class="ba-img before" src="filler_3_2.png" alt="Trước">
+        <img class="ba-img after"  src="filler_3_1.png" alt="Sau">
+        <span class="ba-label before">Trước</span><span class="ba-label after">Sau</span>
+        <div class="ba-divider"></div>
+        <div class="ba-handle"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/><polyline points="9 18 3 12 9 6" transform="translate(12 0)"/></svg></div>
+      </div>
+      <div class="ba-info">
+        <div class="ba-service">Filler HA – Ca 3</div>
+        <div class="ba-stars">★★★★★</div>
+        <div class="ba-quote">"Trẻ ra vài tuổi mà không ai biết mình làm gì. Đó chính xác là điều mình muốn."</div>
+      </div>
+    </div>
+
+    <!-- FILLER 4 · trước=filler_4_1  sau=filler_4_2 -->
+    <div class="ba-card" data-cat="filler">
+      <div class="ba-slider">
+        <img class="ba-img before" src="filler_4_2.png" alt="Trước">
+        <img class="ba-img after"  src="filler_4_1.png" alt="Sau">
+        <span class="ba-label before">Trước</span><span class="ba-label after">Sau</span>
+        <div class="ba-divider"></div>
+        <div class="ba-handle"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/><polyline points="9 18 3 12 9 6" transform="translate(12 0)"/></svg></div>
+      </div>
+      <div class="ba-info">
+        <div class="ba-service">Filler HA – Ca 4</div>
+        <div class="ba-stars">★★★★★</div>
+        <div class="ba-quote">"Mũi thẳng, cằm thon, mặt hài hoà hoàn toàn. Mình rất hài lòng với kết quả."</div>
+      </div>
+    </div>
+
+    <!-- FILLER 5 · trước=filler_5_1  sau=filler_5_2 -->
+    <div class="ba-card" data-cat="filler">
+      <div class="ba-slider">
+        <img class="ba-img before" src="filler_5_2.png" alt="Trước">
+        <img class="ba-img after"  src="filler_5_1.png" alt="Sau">
+        <span class="ba-label before">Trước</span><span class="ba-label after">Sau</span>
+        <div class="ba-divider"></div>
+        <div class="ba-handle"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/><polyline points="9 18 3 12 9 6" transform="translate(12 0)"/></svg></div>
+      </div>
+      <div class="ba-info">
+        <div class="ba-service">Filler HA – Ca 5</div>
+        <div class="ba-stars">★★★★★</div>
+        <div class="ba-quote">"Hiệu quả thấy rõ ngay, da căng bóng và đầy đặn hơn hẳn. Sẽ quay lại!"</div>
+      </div>
+    </div>
+
+    <!-- GỌN HÀM 1 · trước=gonham_1_1  sau=gonham_1_2 -->
+    <div class="ba-card" data-cat="botox">
+      <div class="ba-slider">
+        <img class="ba-img before" src="gonham_1_2.png" alt="Trước">
+        <img class="ba-img after"  src="gonham_1_1.png" alt="Sau">
+        <span class="ba-label before">Trước</span><span class="ba-label after">Sau</span>
+        <div class="ba-divider"></div>
+        <div class="ba-handle"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/><polyline points="9 18 3 12 9 6" transform="translate(12 0)"/></svg></div>
+      </div>
+      <div class="ba-info">
+        <div class="ba-service">Botox – Gọn Hàm Ca 1</div>
+        <div class="ba-stars">★★★★★</div>
+        <div class="ba-quote">"Hàm thon gọn sau 3 tuần, mặt thanh tú hẳn. Mọi người khen nhiều lắm."</div>
+      </div>
+    </div>
+
+    <!-- GỌN HÀM 2 · trước=gonham_2_1  sau=gonham_2_2 -->
+    <div class="ba-card" data-cat="botox">
+      <div class="ba-slider">
+        <img class="ba-img before" src="gonham_2_2.png" alt="Trước">
+        <img class="ba-img after"  src="gonham_2_1.png" alt="Sau">
+        <span class="ba-label before">Trước</span><span class="ba-label after">Sau</span>
+        <div class="ba-divider"></div>
+        <div class="ba-handle"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/><polyline points="9 18 3 12 9 6" transform="translate(12 0)"/></svg></div>
+      </div>
+      <div class="ba-info">
+        <div class="ba-service">Botox – Gọn Hàm Ca 2</div>
+        <div class="ba-stars">★★★★★</div>
+        <div class="ba-quote">"Mặt V-shape rõ ràng sau 1 tháng. BS giải thích rất chi tiết từng bước."</div>
+      </div>
+    </div>
+
+    <!-- MỤN 1 · trước=mun_1_1  sau=mun_1_2 -->
+    <div class="ba-card" data-cat="mun">
+      <div class="ba-slider">
+        <img class="ba-img before" src="mun_1_2.png" alt="Trước">
+        <img class="ba-img after"  src="mun_1_1.png" alt="Sau">
+        <span class="ba-label before">Trước</span><span class="ba-label after">Sau</span>
+        <div class="ba-divider"></div>
+        <div class="ba-handle"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/><polyline points="9 18 3 12 9 6" transform="translate(12 0)"/></svg></div>
+      </div>
+      <div class="ba-info">
+        <div class="ba-service">Điều Trị Mụn – Ca 1</div>
+        <div class="ba-stars">★★★★★</div>
+        <div class="ba-quote">"Combo Mụn Lv2 thay đổi da mình hoàn toàn. Da sáng, sạch mụn, tự tin hẳn."</div>
+      </div>
+    </div>
+
+    <!-- MỤN 2 · trước=mun_2_1  sau=mun_2_2 -->
+    <div class="ba-card" data-cat="mun">
+      <div class="ba-slider">
+        <img class="ba-img before" src="mun_2_2.png" alt="Trước">
+        <img class="ba-img after"  src="mun_2_1.png" alt="Sau">
+        <span class="ba-label before">Trước</span><span class="ba-label after">Sau</span>
+        <div class="ba-divider"></div>
+        <div class="ba-handle"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/><polyline points="9 18 3 12 9 6" transform="translate(12 0)"/></svg></div>
+      </div>
+      <div class="ba-info">
+        <div class="ba-service">Điều Trị Mụn – Ca 2</div>
+        <div class="ba-stars">★★★★★</div>
+        <div class="ba-quote">"Chỉ 3 buổi peel mà da sáng đều tone, vết thâm mờ đi rõ rệt."</div>
+      </div>
+    </div>
+
+    <!-- THÂM MẮT 1 · trước=thammat_1_1  sau=thammat_1_2 -->
+    <div class="ba-card" data-cat="thammat">
+      <div class="ba-slider">
+        <img class="ba-img before" src="thammat_1_2.png" alt="Trước">
+        <img class="ba-img after"  src="thammat_1_1.png" alt="Sau">
+        <span class="ba-label before">Trước</span><span class="ba-label after">Sau</span>
+        <div class="ba-divider"></div>
+        <div class="ba-handle"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/><polyline points="9 18 3 12 9 6" transform="translate(12 0)"/></svg></div>
+      </div>
+      <div class="ba-info">
+        <div class="ba-service">Filler – Thâm Trũng Mắt Ca 1</div>
+        <div class="ba-stars">★★★★★</div>
+        <div class="ba-quote">"Vùng mắt sáng lên hẳn, không còn trũng thâm. Trẻ trung và tươi tắn hơn nhiều."</div>
+      </div>
+    </div>
+
+    <!-- THÂM MẮT 2 · trước=thammat_2_1  sau=thammat_2_2 -->
+    <div class="ba-card" data-cat="thammat">
+      <div class="ba-slider">
+        <img class="ba-img before" src="thammat_2_2.png" alt="Trước">
+        <img class="ba-img after"  src="thammat_2_1.png" alt="Sau">
+        <span class="ba-label before">Trước</span><span class="ba-label after">Sau</span>
+        <div class="ba-divider"></div>
+        <div class="ba-handle"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/><polyline points="9 18 3 12 9 6" transform="translate(12 0)"/></svg></div>
+      </div>
+      <div class="ba-info">
+        <div class="ba-service">Filler – Thâm Trũng Mắt Ca 2</div>
+        <div class="ba-stars">★★★★★</div>
+        <div class="ba-quote">"Mắt sáng, không trũng, người nhìn vào cứ khen trông khoẻ ra. Cảm ơn BS!"</div>
+      </div>
+    </div>
+
+    <!-- V-LINE 1 · trước=vline_1_1  sau=vline_1_2 -->
+    <div class="ba-card" data-cat="vline">
+      <div class="ba-slider">
+        <img class="ba-img before" src="vline_1_2.png" alt="Trước">
+        <img class="ba-img after"  src="vline_1_1.png" alt="Sau">
+        <span class="ba-label before">Trước</span><span class="ba-label after">Sau</span>
+        <div class="ba-divider"></div>
+        <div class="ba-handle"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/><polyline points="9 18 3 12 9 6" transform="translate(12 0)"/></svg></div>
+      </div>
+      <div class="ba-info">
+        <div class="ba-service">V-Line – Ca 1</div>
+        <div class="ba-stars">★★★★★</div>
+        <div class="ba-quote">"Đường V-line rõ ràng, mặt thon gọn tự nhiên. Đúng thứ mình tìm kiếm bao lâu."</div>
+      </div>
+    </div>
+
+    <!-- V-LINE 2 · trước=vline_2_1  sau=vline2_2  (lưu ý: tên file vline2_2 không có dấu _) -->
+    <div class="ba-card" data-cat="vline">
+      <div class="ba-slider">
+        <img class="ba-img before" src="vline_2_2.png" alt="Trước">
+        <img class="ba-img after"  src="vline_2_1.png"  alt="Sau">S
+        <span class="ba-label before">Trước</span><span class="ba-label after">Sau</span>
+        <div class="ba-divider"></div>
+        <div class="ba-handle"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/><polyline points="9 18 3 12 9 6" transform="translate(12 0)"/></svg></div>
+      </div>
+      <div class="ba-info">
+        <div class="ba-service">V-Line – Ca 2</div>
+        <div class="ba-stars">★★★★★</div>
+        <div class="ba-quote">"Kết quả đẹp, tự nhiên, không ai đoán được mình có can thiệp thẩm mỹ."</div>
+      </div>
+    </div>
+
+  </div><!-- /ba-grid -->
+  <div class="ba-dots" id="baDots"></div>
+</section>
+
+<section class="ct-sec" id="lien-he">
+  <div class="ct-inner">
+    <div class="ct-left reveal">
+      <div class="sec-tag" style="justify-content:flex-start;">Liên Hệ Ngay</div>
+      <h2 class="sec-title" style="text-align:left;">Đặt Lịch<br><em>Tư Vấn</em><br>Miễn Phí</h2>
+      <p class="ct-desc">Đội ngũ BS Mai Anh sẽ liên hệ tư vấn và đặt lịch phù hợp nhất cho bạn. Hoàn toàn miễn phí, không áp lực, không ép dịch vụ.</p>
+      <div class="ct-items">
+        <div class="ct-item"><span class="ct-item-label">Địa chỉ</span><span class="ct-item-val">S103 Vinhomes Ocean Park, Gia Lâm, Hà Nội</span></div>
+        <div class="ct-item"><span class="ct-item-label">Facebook</span><span class="ct-item-val">Chu Mai Anh</span></div>
+        <div class="ct-item"><span class="ct-item-label">Zalo</span><span class="ct-item-val">0968 582 613</span></div>
+        <div class="ct-item"><span class="ct-item-label">Giờ khám</span><span class="ct-item-val">Thứ 2 – Thứ 7 · 9:00 – 18:00</span></div>
+      </div>
+      <div class="map-box">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3723.9754571652485!2d105.97368677607757!3d20.990286589270627!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3135b0725b5f7505%3A0x20aadf3d5c876c9c!2sVinhomes%20Ocean%20Park!5e0!3m2!1svi!2svn!4v1710000000000!5m2!1svi!2svn"
+          width="100%" height="220"
+          style="border:none;display:block;"
+          allowfullscreen="" loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Vị trí phòng khám BS Mai Anh">
+        </iframe>
+      </div>
+    </div>
+    <div class="ct-form reveal d1">
+      <div class="ft-label">Đặt Lịch Hẹn</div>
+      <div class="ft-sub">Điền thông tin, chúng tôi liên hệ trong 30 phút</div>
+      <div class="fr">
+        <div class="fg"><label>Họ & Tên</label><input type="text" placeholder="Nguyễn Thị A"></div>
+        <div class="fg"><label>Số Điện Thoại</label><input type="tel" placeholder="0901 234 567"></div>
+      </div>
+      <div class="fg">
+        <label>Dịch Vụ Quan Tâm</label>
+        <select>
+          <option value="">Chọn dịch vụ...</option>
+          <option>Filler HA – Dòng Hàn (2.500K/CC)</option>
+          <option>Filler HA – Thụy Điển/Thụy Sĩ (7.000K/CC)</option>
+          <option>Botox – Thon gọn hàm (2.500K)</option>
+          <option>Botox – Xóa nhăn (1.500K)</option>
+          <option>Mesotherapy</option>
+          <option>Chemical Peel</option>
+          <option>Combo Fullface Hàn (12.000K)</option>
+          <option>Combo Sáng Bóng Khoẻ (7.000K)</option>
+          <option>Tư vấn – Chưa quyết định</option>
+        </select>
+      </div>
+      <div class="fg"><label>Ghi Chú</label><textarea placeholder="Mô tả vấn đề hoặc yêu cầu cụ thể của bạn..."></textarea></div>
+      <button class="f-submit" onclick="doSub(this)">Gửi Đặt Lịch</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="ft-top">
+    <div>
+      <div class="fl">BS <em>Mai Anh</em></div>
+      <div class="ftag">Thẩm Mỹ Nội Khoa · Chăm Sóc Da</div>
+      <p class="ft-quote">"Bằng tất cả sự chân thành, tôi muốn mang đến niềm hạnh phúc khi hoàn thiện bản thân mỗi ngày."</p>
+      <div class="soc"><a href="#">Facebook</a><a href="#">Zalo</a></div>
+    </div>
+    <div class="fc">
+      <div class="fc-t">Dịch Vụ</div>
+      <ul>
+        <li><a href="#dich-vu">Filler HA</a></li>
+        <li><a href="#dich-vu">Botox</a></li>
+        <li><a href="#cham-soc-da">Mesotherapy</a></li>
+        <li><a href="#cham-soc-da">Chemical Peel</a></li>
+        <li><a href="#combo">Gói Combo</a></li>
+      </ul>
+    </div>
+    <div class="fc">
+      <div class="fc-t">Liên Hệ</div>
+      <ul>
+        <li><a href="#">S103 Vinhomes Ocean Park</a></li>
+        <li><a href="#">Gia Lâm, Hà Nội</a></li>
+        <li><a href="#">Fb: Chu Mai Anh</a></li>
+        <li><a href="#">Zalo: 0968 582 613</a></li>
+        <li><a href="#">T2–T7 · 9:00 – 18:00</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="ft-bot">
+    <div class="ft-copy">© 2025 BS Mai Anh · S103 Vinhomes Ocean Park, Gia Lâm, Hà Nội</div>
+    <div class="ft-copy">Fb: Chu Mai Anh · Zalo: 0968 582 613</div>
+  </div>
+</footer>
+
+<script>
+// ── Cursor
+const cur=document.getElementById('cursor'),ring=document.getElementById('cursorRing');
+if(cur){
+  let mx=0,my=0,rx=0,ry=0;
+  document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
+  (function tick(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(tick);})();
+  document.querySelectorAll('a,button,input,select,textarea').forEach(el=>{
+    el.addEventListener('mouseenter',()=>{cur.style.width='18px';cur.style.height='18px';ring.style.width='50px';ring.style.height='50px';});
+    el.addEventListener('mouseleave',()=>{cur.style.width='10px';cur.style.height='10px';ring.style.width='32px';ring.style.height='32px';});
+  });
+}
+// ── Hamburger
+const hbg=document.getElementById('hamburger'),drawer=document.getElementById('drawer');
+hbg.addEventListener('click',()=>{hbg.classList.toggle('open');drawer.classList.toggle('open');});
+function closeDrawer(){hbg.classList.remove('open');drawer.classList.remove('open');}
+// ── Scroll reveal
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('visible'),i*80);obs.unobserve(e.target);}});
+},{threshold:.08});
+document.querySelectorAll('.reveal').forEach(r=>obs.observe(r));
+// ── Before/After sliders
+function initSlider(el){
+  const after=el.querySelector('.ba-img.after');
+  const divider=el.querySelector('.ba-divider');
+  const handle=el.querySelector('.ba-handle');
+  let dragging=false;
+  function setPos(clientX){
+    const rect=el.getBoundingClientRect();
+    const pct=Math.max(2,Math.min(98,(clientX-rect.left)/rect.width*100));
+    after.style.clipPath=`inset(0 ${100-pct}% 0 0)`;
+    divider.style.left=handle.style.left=pct+'%';
+  }
+  el.addEventListener('mousedown',e=>{dragging=true;setPos(e.clientX);e.preventDefault();});
+  window.addEventListener('mousemove',e=>{if(dragging)setPos(e.clientX);});
+  window.addEventListener('mouseup',()=>dragging=false);
+  el.addEventListener('touchstart',e=>{dragging=true;setPos(e.touches[0].clientX);},{passive:true});
+  window.addEventListener('touchmove',e=>{if(dragging)setPos(e.touches[0].clientX);},{passive:true});
+  window.addEventListener('touchend',()=>dragging=false);
+}
+document.querySelectorAll('.ba-slider').forEach(initSlider);
+// ── Filter + rebuild dots
+function filterBA(btn,cat){
+  document.querySelectorAll('.ba-filter').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  document.querySelectorAll('.ba-card').forEach(c=>{
+    c.classList.toggle('hidden',cat!=='all'&&c.dataset.cat!==cat);
+  });
+  const n=document.querySelectorAll('.ba-card:not(.hidden)').length;
+  document.getElementById('baDots').innerHTML=
+    [...Array(n)].map((_,i)=>`<div class="ba-dot${i===0?' on':''}"></div>`).join('');
+}
+filterBA(document.querySelector('.ba-filter.on'),'all');
+// ── Combo tabs
+function swTab(btn,id){
+  document.querySelectorAll('.tab-btn').forEach(t=>t.classList.remove('on'));
+  btn.classList.add('on');
+  document.getElementById('p1').className='c-panel'+(id==='p1'?' on':'');
+  document.getElementById('p2').className='c-panel-da'+(id==='p2'?' on':'');
+}
+// ── Form submit
+function doSub(btn){
+  btn.textContent='Đã Gửi – Chúng tôi sẽ liên hệ sớm';
+  btn.style.background='#3d8b47';
+  setTimeout(()=>{btn.textContent='Gửi Đặt Lịch';btn.style.background='';},4000);
+}
+</script>
+</body>
+</html>
